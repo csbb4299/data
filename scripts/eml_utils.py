@@ -66,7 +66,7 @@ def compute_eml_statistics(ds):
     depth_hpa = depth / 100.0  # Convert to hPa
     height_m = ds_detected["EML_z_top"] - ds_detected["EML_z_base"]
     rh_grad = ds_detected["EML_RH_top"] - ds_detected["EML_RH_base"]
-    z_above_blh = ds_detected["EML_z_base"] - ds_detected["EML_BLH_a"]
+    z_above_blh = ds_detected["EML_z_base"] - ds_detected["EML_BLH_i"]
     
     # Statistics
     stats = {
@@ -294,7 +294,7 @@ def plot_eml_histograms(ds, figsize=(15, 10)):
         ("EML_RH_top", "RH at Top", 5),
         ("EML_T_base", "Temperature at Base (K)", 6),
         ("EML_T_top", "Temperature at Top (K)", 7),
-        ("EML_BLH_a", "Boundary Layer Height (m)", 8),
+        ("EML_BLH_i", "Boundary Layer Height (m)", 8),
     ]
     
     for var_name, label, idx in vars_to_plot:
